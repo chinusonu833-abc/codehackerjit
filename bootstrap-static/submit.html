@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit E-Waste - EcoWaste Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-white navbar-eco py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-emerald fw-bold fs-4" href="index.html">
+                <i class="bi bi-recycle me-2"></i> Eco<span>Waste</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ecoNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="ecoNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-eco" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-eco active" href="submit.html">Submit E-Waste</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-eco" href="pickup.html">Pickup Request</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-eco" href="contact.html">Contact Us</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="dashboard.html" class="btn btn-emerald-light rounded-pill px-3 py-1.5 small text-xs"><i class="bi bi-person-fill"></i> Standard User</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Submissions Page Content -->
+    <div class="container my-5 flex-grow-1">
+        <div class="text-center mb-5">
+            <span class="text-emerald fw-bold text-uppercase text-xs font-mono">Secured Material Tracking</span>
+            <h1 class="fw-extrabold text-slate-900 mt-1">E-Waste Submission Form</h1>
+            <p class="text-muted max-w-md mx-auto text-sm">Provide precise technical detail regarding old hardware specs. Our hub reviews and issues credits.</p>
+        </div>
+
+        <div class="row g-4 max-w-4xl mx-auto align-items-start">
+            <div class="col-lg-8">
+                <div class="card p-4 rounded-4 shadow-sm border bg-white">
+                    <h5 class="fw-bold mb-4 font-sans text-dark"><i class="bi bi-file-text text-emerald me-2"></i> Device Specifications Form</h5>
+                    
+                    <!-- Feedback alert log -->
+                    <div id="submit-feedback" class="alert d-none text-sm"></div>
+
+                    <form id="static-submit-form" class="row g-3">
+                        
+                        <!-- Device type -->
+                        <div class="col-12">
+                            <label for="sub-type" class="form-label text-xs fw-semibold">Device Type Category</label>
+                            <select id="sub-type" class="form-select text-sm cursor-pointer">
+                                <option value="Smartphone">Smartphone / Compact Mobile</option>
+                                <option value="Laptop">Laptop / Notebook</option>
+                                <option value="CRT Monitor">CRT Monitor Tube</option>
+                                <option value="LCD/LED Monitor">LCD/LED flat monitor screen</option>
+                                <option value="Tablet">Tablet Notebook (iPad/Android)</option>
+                                <option value="Lithium/Pb Battery">Lithium/Lead Rechargeable Battery</option>
+                                <option value="Desktop Computer Tower">Desktop Computer Case Tower</option>
+                            </select>
+                        </div>
+
+                        <!-- Brand name -->
+                        <div class="col-md-6">
+                            <label for="sub-brand" class="form-label text-xs fw-semibold">Brand Name</label>
+                            <input type="text" id="sub-brand" class="form-control text-sm" placeholder="e.g. Apple, Dell, HP" required>
+                        </div>
+
+                        <!-- Model name or version number -->
+                        <div class="col-md-6">
+                            <label for="sub-model" class="form-label text-xs fw-semibold">Model Name or Number</label>
+                            <input type="text" id="sub-model" class="form-control text-sm" placeholder="e.g. Inspiron 15, Galaxy Tab" required>
+                        </div>
+
+                        <!-- Working condition -->
+                        <div class="col-md-6">
+                            <label for="sub-condition" class="form-label text-xs fw-semibold">Device Condition</label>
+                            <select id="sub-condition" class="form-select text-sm cursor-pointer">
+                                <option value="working" selected>Perfect Working Condition</option>
+                                <option value="not_working">Faulty / Does not boot</option>
+                                <option value="damaged">Cosmetically Damaged / Broken screen</option>
+                            </select>
+                        </div>
+
+                        <!-- Mass weight -->
+                        <div class="col-md-6">
+                            <label for="sub-weight" class="form-label text-xs fw-semibold">Approx. Weight (kg)</label>
+                            <input type="number" step="0.01" min="0.05" id="sub-weight" class="form-control text-sm" placeholder="e.g. 1.8" required>
+                        </div>
+
+                        <!-- Description content text -->
+                        <div class="col-12">
+                            <label for="sub-desc" class="form-label text-xs fw-semibold">Issues / Notes Description</label>
+                            <textarea id="sub-desc" class="form-control text-sm" rows="3" placeholder="Provide notable hardware failures, physical cracked parts, or raw accessories list..."></textarea>
+                        </div>
+
+                        <!-- Simulated file upload input -->
+                        <div class="col-12">
+                            <label for="sub-img" class="form-label text-xs fw-semibold">Reference Image Upload (Simulated)</label>
+                            <input type="file" id="sub-img" class="form-control text-sm bg-light" accept="image/*">
+                            <div class="form-text text-xs text-muted">Supports basic JPG, PNG file formats. Max load bounds up to 5MB limits.</div>
+                        </div>
+
+                        <!-- Form action triggers -->
+                        <div class="col-12 mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-emerald flex-grow-1 py-2.5 rounded-3 fw-bold text-sm">
+                                <i class="bi bi-cloud-arrow-up me-1"></i> Submit E-waste Specs
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary px-4 py-2.5 rounded-3 text-sm">Reset</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Estimator sidebar card -->
+            <div class="col-lg-4">
+                <div class="card p-4 rounded-4 shadow-sm border bg-emerald-light bg-opacity-25" style="border-color: rgba(16, 185, 129, 0.2) !important;">
+                    <h5 class="fw-bold text-emerald mb-2"><i class="bi bi-stars"></i> Rewards Guidelines</h5>
+                    <p class="text-sm text-dark opacity-90 leading-relaxed mb-4">Sustainability credits are automatically calculated and issued upon safe arrival at our hub rooms.</p>
+                    
+                    <div class="card p-3 rounded-3 text-center border-0 bg-white mb-3">
+                        <span class="text-secondary uppercase text-xs">Estimated Accumulation Range</span>
+                        <h3 class="fw-bold text-emerald mb-0 mt-1">40 - 250 Pts</h3>
+                    </div>
+
+                    <p class="text-xs text-muted mb-0">Vouchers can be easily logged and merged with residential municipal trash bill reductions or grocery store discount partner coupons!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-eco py-5 border-top bg-dark border-secondary mt-5">
+        <div class="container py-4">
+            <div class="border-top border-secondary pt-3 text-center text-secondary small">
+                © 2026 E-Waste Management System. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

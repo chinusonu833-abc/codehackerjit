@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EcoWaste Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-white navbar-eco py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-emerald fw-bold fs-4" href="index.html">
+                <i class="bi bi-recycle (recycle) me-2"></i> Eco<span>Waste</span>
+            </a>
+            <div class="collapse navbar-collapse" id="ecoNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-eco active" href="#">Admin Portal</a></li>
+                </ul>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="dashboard.html" class="btn btn-emerald-light rounded-pill px-3 py-1.5 small text-xs"><i class="bi bi-person-fill"></i> User Portal</a>
+                <a href="login.html" class="btn btn-outline-danger btn-sm rounded-3"><i class="bi bi-box-arrow-left"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Content Area -->
+    <div class="container my-5 flex-grow-1">
+        
+        <!-- Header -->
+        <div class="mb-4">
+            <span class="text-emerald fw-bold text-uppercase text-xs font-mono">Operations Hub</span>
+            <h1 class="fw-extrabold text-slate-900 mt-1">Admin Control Panel</h1>
+            <p class="text-sm text-muted">Moderate submitted device specifications, dispatch doorstep pickups, and tally client eco credits.</p>
+        </div>
+
+        <!-- Metric Display cards -->
+        <div class="row g-3 mb-5 text-dark">
+            <div class="col-md-3 col-6">
+                <div class="card p-3 rounded-3 shadow-xs bg-white border h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="bg-emerald-light rounded-3 p-3 text-emerald fs-4"><i class="bi bi-people"></i></div>
+                    <div>
+                        <span class="text-muted text-xs uppercase block">Total Users</span>
+                        <h4 class="fw-bold mb-0">2 Citizens</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 rounded-3 shadow-xs bg-white border h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="bg-emerald-light rounded-3 p-3 text-emerald fs-4"><i class="bi bi-file-earmark-text"></i></div>
+                    <div>
+                        <span class="text-muted text-xs uppercase block">Submissions</span>
+                        <h4 class="fw-bold mb-0">4 Logged</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 rounded-3 shadow-xs bg-white border h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="bg-emerald-light rounded-3 p-3 text-indigo fs-4" style="background-color: #e0e7ff; color: #4f46e5;"><i class="bi bi-hourglass-split"></i></div>
+                    <div>
+                        <span class="text-indigo text-xs uppercase block" style="color: #4f46e5 !important;">Pending Pickups</span>
+                        <h4 class="fw-bold mb-0" style="color: #4f46e5;">1 Route</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 rounded-3 shadow-xs bg-white border h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="bg-emerald-light rounded-3 p-3 text-emerald fs-4"><i class="bi bi-check-circle"></i></div>
+                    <div>
+                        <span class="text-muted text-xs uppercase block">Closed Pickups</span>
+                        <h4 class="fw-bold mb-0">1 Closed</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submissions review table -->
+        <div class="row g-4 text-dark mb-4">
+            <div class="col-12">
+                <div class="card rounded-4 border shadow-sm overflow-hidden bg-white">
+                    <div class="card-header bg-light py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-card-checklist text-emerald me-1"></i> E-Waste Submissions Management</h6>
+                        <span class="text-xs text-muted">Approve pending logs to credit points</span>
+                    </div>
+                    <div class="table-responsive text-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-xs text-uppercase text-muted">
+                                <tr>
+                                    <th class="ps-3">Owner</th>
+                                    <th>Device Details</th>
+                                    <th>Condition</th>
+                                    <th>Estimated Mass</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="pe-3 text-end animate">Action controls</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3"><strong>John Doe</strong><br><span class="text-xs text-muted">user@ewaste.org</span></td>
+                                    <td>Laptop Pro <br><span class="text-xs text-muted">Apple Macbook</span></td>
+                                    <td><span class="badge bg-danger rounded-pill px-2">Damaged</span></td>
+                                    <td>2.1 kg</td>
+                                    <td class="text-center"><span class="badge bg-success rounded-pill px-2">Approved</span></td>
+                                    <td class="pe-3 text-end"><span class="text-muted small italic">Tally credited</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3"><strong>John Doe</strong><br><span class="text-xs text-muted">user@ewaste.org</span></td>
+                                    <td>Sony CRT Trinitron monitor <br><span class="text-xs text-muted">17" CRT Terminal</span></td>
+                                    <td><span class="badge bg-warning text-dark rounded-pill px-2">Not Working</span></td>
+                                    <td>15.4 kg</td>
+                                    <td class="text-center"><span class="badge bg-warning text-dark rounded-pill px-2">Pending</span></td>
+                                    <td class="pe-3 text-end">
+                                        <button class="btn btn-success btn-xs px-2 py-1 uppercase border-0 text-xs fw-semibold rounded" onclick="alert('Submission approved! +110 Points credited to John Doe.')">Approve</button>
+                                        <button class="btn btn-outline-danger btn-xs px-2 py-1 text-xs fw-semibold rounded" onclick="alert('Submission rejected.')">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pickup dispatch table -->
+        <div class="row g-4 text-dark mb-4">
+            <div class="col-12">
+                <div class="card rounded-4 border shadow-sm overflow-hidden bg-white">
+                    <div class="card-header bg-light py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-truck text-emerald me-1"></i> Pickup requests dispatcher manager</h6>
+                        <span class="text-xs text-indigo">Dispatch team logistics logs</span>
+                    </div>
+                    <div class="table-responsive text-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-xs text-uppercase text-muted">
+                                <tr>
+                                    <th class="ps-3">Citizen name</th>
+                                    <th>Pickup Target Date</th>
+                                    <th>Preferred Hours interval</th>
+                                    <th>Shipping Route Address</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="pe-3 text-end animate">Logistics status update</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3"><strong>John Doe</strong><br><span class="text-xs text-muted">ID: #480295</span></td>
+                                    <td>2026-05-22</td>
+                                    <td>09:00 AM - 12:00 PM</td>
+                                    <td>123 Green Earth Ave, SF, CA</td>
+                                    <td class="text-center"><span class="badge bg-warning text-dark px-2 rounded">Pending</span></td>
+                                    <td class="pe-3 text-end">
+                                        <button class="btn btn-emerald btn-xs px-2 py-1 uppercase text-xs fw-semibold rounded" onclick="alert('Eco truck logistics marked as Completed!')">Completed</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Accounts Management table -->
+        <div class="row g-4 text-dark">
+            <div class="col-12">
+                <div class="card rounded-4 border shadow-sm overflow-hidden bg-white">
+                    <div class="card-header bg-light py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-people text-emerald me-1"></i> Registered Citizens log files</h6>
+                    </div>
+                    <div class="table-responsive text-sm">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-xs text-uppercase text-muted">
+                                <tr>
+                                    <th class="ps-3">Citizen profile name</th>
+                                    <th>Email Address</th>
+                                    <th>Contact Phone</th>
+                                    <th>Point Credits balance</th>
+                                    <th class="pe-3 text-end animate">Action controls</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3"><strong>John Doe</strong></td>
+                                    <td>user@ewaste.org</td>
+                                    <td>+1 (555) 123-4567</td>
+                                    <td class="fw-bold text-success">230 Pts</td>
+                                    <td class="pe-3 text-end"><button class="btn btn-link link-danger text-xs text-decoration-none" onclick="alert('Static Citizen account removed.')"><i class="bi bi-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-eco py-5 border-top bg-dark border-secondary mt-5">
+        <div class="container py-4">
+            <div class="border-top border-secondary pt-3 text-center text-secondary small">
+                © 2026 E-Waste Management System. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

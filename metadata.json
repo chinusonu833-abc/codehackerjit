@@ -1,0 +1,6 @@
+{
+  "name": "E-Waste Management System",
+  "description": "A comprehensive green eco-friendly platform to responsibly recycle your electronic waste, submit items, schedule pickups, track rewards, and manage collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

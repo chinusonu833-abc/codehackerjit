@@ -1,0 +1,125 @@
+/* E-Waste Management System Stylesheet - Modern Green / White Theme */
+
+:root {
+    --primary-green: #10b981;
+    --dark-green: #047857;
+    --light-green: #d1fae5;
+    --soft-gray: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--soft-gray);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: col;
+}
+
+/* Custom Green Accents for Bootstrap Components */
+.btn-emerald {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-emerald:hover {
+    background-color: var(--dark-green);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.bg-emerald-light {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+}
+
+.text-emerald {
+    color: var(--primary-green);
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    tracking: -0.02em;
+}
+
+/* Card design specs */
+.card-eco {
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    background-color: white;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card-eco:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+/* Nav styles */
+.navbar-eco {
+    border-bottom: 1px solid var(--light-green);
+    background-color: white;
+}
+
+.nav-link-eco {
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: color var(--transition-speed) ease;
+}
+
+.nav-link-eco:hover, .nav-link-eco.active {
+    color: var(--dark-green) !important;
+}
+
+/* Footer styles */
+.footer-eco {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    margin-top: auto;
+}
+
+.footer-eco a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+.footer-eco a:hover {
+    color: var(--primary-green);
+}
+
+/* Interactive SVG Map container specs */
+.map-placeholder {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    height: 300px;
+    border-radius: 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Custom form hover borders */
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.25);
+}
+
+/* Status dots */
+.dot-indicator {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.dot-pending { background-color: #fbbf24; }
+.dot-approved { background-color: var(--primary-green); }
+.dot-rejected { background-color: #ef4444; }
